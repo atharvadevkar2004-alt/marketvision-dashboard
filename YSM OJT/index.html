@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MarketVision Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+</head>
+<body>
+
+<div class="login-container" id="loginPage">
+    <div class="login-box">
+        <h1>MarketVision</h1>
+        <p>Login to track crypto, stocks, finance news and currency</p>
+
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+
+        <button onclick="login()">Login</button>
+        <small>Demo: admin / 1234</small>
+    </div>
+</div>
+
+<div class="dashboard" id="dashboardPage">
+
+    <nav>
+        <h2>MarketVision</h2>
+        <div>
+            <button onclick="showDashboard()">Dashboard</button>
+            <button onclick="showConverter()">Currency Converter</button>
+            <button onclick="showAnalytics()">Analytics</button>
+            <button onclick="showNews()">News</button>
+            <button onclick="toggleTheme()">🌙 / ☀️</button>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <div id="mainDashboard">
+        <section class="hero">
+            <h1>Live Cryptocurrency Market</h1>
+            <p>Track crypto prices in USD</p>
+
+            <div class="controls">
+                <input type="text" id="searchBox" placeholder="Search crypto..." onkeyup="searchCrypto()">
+                <button onclick="getCryptoPrices()">Refresh Crypto</button>
+            </div>
+        </section>
+
+        <div id="crypto-container"></div>
+
+        <section class="hero stock-hero">
+            <h1>Live Stock Market Search</h1>
+            <p>Search Tesla, Oracle, Accenture, HAL, Google, Amazon, Apple, Microsoft</p>
+
+            <div class="controls">
+                <input type="text" id="stockSearchBox" placeholder="Enter company name...">
+                <button onclick="searchLiveStock()">Search Stock</button>
+            </div>
+        </section>
+
+        <div id="stock-container"></div>
+    </div>
+
+    <div id="converterPage" class="converter-page" style="display:none;">
+        <h1>USD to INR Currency Converter</h1>
+        <p>Convert US Dollars into Indian Rupees</p>
+
+        <div class="converter-box">
+            <input type="number" id="usdAmount" placeholder="Enter USD amount">
+            <button onclick="convertCurrency()">Convert</button>
+            <h2 id="conversionResult">INR value will appear here</h2>
+        </div>
+    </div>
+
+    <div id="analyticsPage" class="analytics-page" style="display:none;">
+        <h1 class="analytics-title">CRYPTOCURRENCY MARKET ANALYSIS DASHBOARD</h1>
+
+        <button class="back-btn" onclick="showDashboard()">Back</button>
+
+        <div class="coin-tabs" id="coinTabs"></div>
+
+        <div class="kpi-row">
+            <div class="kpi-card"><h2 id="maxPrice">0</h2><p>Max of Price</p></div>
+            <div class="kpi-card"><h2 id="minPrice">0</h2><p>Min of Price</p></div>
+            <div class="kpi-card"><h2 id="sumMarketCap">0</h2><p>Sum of Market Cap</p></div>
+            <div class="kpi-card"><h2 id="avgPrice">0</h2><p>Average of Price</p></div>
+        </div>
+
+        <div class="chart-grid">
+            <div class="chart-box"><canvas id="priceChart"></canvas></div>
+            <div class="chart-box"><canvas id="marketChart"></canvas></div>
+            <div class="chart-box"><canvas id="pieChart"></canvas></div>
+
+            <div class="table-box">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>Rank</th>
+                            <th>Market Cap</th>
+                            <th>Volume</th>
+                            <th>High</th>
+                            <th>Low</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cryptoTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="newsPage" class="news-page" style="display:none;">
+        <h1>Latest Crypto, Stock & Finance News</h1>
+        <button class="back-btn" onclick="showDashboard()">Back</button>
+
+        <div class="news-controls">
+            <button onclick="loadNews('crypto')">Crypto</button>
+            <button onclick="loadNews('stock market')">Stocks</button>
+            <button onclick="loadNews('finance')">Finance</button>
+        </div>
+
+        <div id="news-container"></div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
